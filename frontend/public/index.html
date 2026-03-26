@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Case Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="./css/style.css" rel="stylesheet">
+</head>
+<body class="d-flex">
+    <!-- Login Form (Initially Visible) -->
+    <div id="login-container" class="container-fluid d-flex align-items-center justify-content-center vh-100 bg-light">
+        <div class="row w-100 justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h3 class="card-title">LegalCase</h3>
+                            <p class="text-muted">Sign in to your account</p>
+                        </div>
+                        <form id="login-form">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Sign in</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-container" class="container-fluid d-flex align-items-center justify-content-center vh-100 bg-light d-none">
+        <div class="row w-100 justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <h3 class="card-title">Create Account</h3>
+                            <p class="text-muted">Register as a new client</p>
+                        </div>
+                        <form id="register-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="reg-firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="reg-firstName" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="reg-lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="reg-lastName" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="reg-email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="reg-password" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="reg-phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg-address" class="form-label">Address</label>
+                                <textarea class="form-control" id="reg-address" rows="2"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Register</button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Initially Hidden) -->
+    <div id="dashboard-container" class="d-none">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
+                    <div class="position-sticky pt-3">
+                        <div class="text-center p-3">
+                            <h4 class="text-white">LegalCase</h4>
+                            <p class="text-light mb-0" id="user-role"></p>
+                        </div>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                                    <i class="bi bi-speedometer2 me-2"></i>
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item client-only">
+                                <a class="nav-link" href="#my-cases" data-section="my-cases">
+                                    <i class="bi bi-folder me-2"></i>
+                                    My Cases
+                                </a>
+                            </li>
+                            <li class="nav-item lawyer-only">
+                                <a class="nav-link" href="#assigned-cases" data-section="assigned-cases">
+                                    <i class="bi bi-briefcase me-2"></i>
+                                    Assigned Cases
+                                </a>
+                            </li>
+                            <li class="nav-item lawyer-only">
+                                <a class="nav-link" href="#all-cases" data-section="all-cases">
+                                    <i class="bi bi-folder me-2"></i>
+                                    All Cases
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#hearings" data-section="hearings">
+                                    <i class="bi bi-calendar-event me-2"></i>
+                                    Hearings
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#documents" data-section="documents">
+                                    <i class="bi bi-file-earmark me-2"></i>
+                                    Documents
+                                </a>
+                            </li>
+                            <li class="nav-item client-only">
+                                <a class="nav-link" href="#new-case" data-section="new-case">
+                                    <i class="bi bi-plus-circle me-2"></i>
+                                    New Case
+                                </a>
+                            </li>
+                            <li class="nav-item lawyer-only">
+                                <a class="nav-link" href="#notifications" data-section="notifications">
+                                    <i class="bi bi-bell me-2"></i>
+                                    Notifications
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#profile" data-section="profile">
+                                    <i class="bi bi-person me-2"></i>
+                                    Profile
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Main content -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                    <!-- Top navbar -->
+                    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                        <div class="container-fluid">
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <div class="collapse navbar-collapse" id="navbarContent">
+                                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                                    <li class="nav-item">
+                                        <span class="navbar-text me-3" id="welcome-user"></span>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                            <i class="bi bi-person-circle me-1"></i>
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#profile" data-section="profile">Profile</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item" href="#" id="logout-btn">Logout</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <!-- Page content -->
+                    <div class="container-fluid mt-4">
+                        <!-- Dashboard Section -->
+                        <div id="dashboard-section" class="content-section">
+                            <h2 class="mb-4">Dashboard</h2>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="card bg-primary text-white mb-4">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Total Cases</h5>
+                                            <h2 class="card-text" id="total-cases">0</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-success text-white mb-4">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Upcoming Hearings</h5>
+                                            <h2 class="card-text" id="upcoming-hearings">0</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-warning text-white mb-4">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Pending Tasks</h5>
+                                            <h2 class="card-text" id="pending-tasks">0</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card bg-info text-white mb-4">
+                                        <div class="card-body">
+                                            <h5 class="card-title">New Documents</h5>
+                                            <h2 class="card-text" id="new-documents">0</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card mb-4">
+                                        <div class="card-header">
+                                            <i class="bi bi-calendar-event me-1"></i>
+                                            Recent Hearings
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="recent-hearings-list">
+                                                <p class="text-center text-muted">No upcoming hearings</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card mb-4">
+                                        <div class="card-header">
+                                            <i class="bi bi-folder me-1"></i>
+                                            Recent Cases
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="recent-cases-list">
+                                                <p class="text-center text-muted">No recent cases</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Other sections will be loaded dynamically -->
+                        <div id="my-cases-section" class="content-section d-none"></div>
+                        <div id="assigned-cases-section" class="content-section d-none"></div>
+                        <div id="all-cases-section" class="content-section d-none"></div>
+                        <div id="hearings-section" class="content-section d-none"></div>
+                        <div id="documents-section" class="content-section d-none"></div>
+                        <div id="new-case-section" class="content-section d-none"></div>
+                        <div id="notifications-section" class="content-section d-none"></div>
+                        <div id="profile-section" class="content-section d-none"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
